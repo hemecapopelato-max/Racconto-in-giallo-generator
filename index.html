@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generatore di racconti gialli - Crea e salva le tue storie detective">
+    <title>Creatore di Racconti in Giallo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🔍</span>
+                <h1>Racconti in Giallo</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-view="generator">
+                    <span class="nav-icon">✍️</span>
+                    Genera
+                </button>
+                <button class="nav-btn" data-view="library">
+                    <span class="nav-icon">📚</span>
+                    Libreria
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Generator View -->
+            <section id="generator" class="view active">
+                <div class="generator-container">
+                    <div class="generator-header">
+                        <h2>Genera un Nuovo Racconto</h2>
+                        <p class="subtitle">Crea un avvincente giallo con un click</p>
+                    </div>
+                    
+                    <div class="options-panel">
+                        <div class="option-group">
+                            <label for="setting">Ambientazione</label>
+                            <select id="setting">
+                                <option value="random">🎲 Casuale</option>
+                                <option value="mansion">🏰 Villa Nobiliare</option>
+                                <option value="city">🌃 Città Notturna</option>
+                                <option value="village">🏘️ Paese di Campagna</option>
+                                <option value="train">🚂 Treno Orient Express</option>
+                                <option value="hotel">🏨 Grand Hotel</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label for="detective">Tipo di Detective</label>
+                            <select id="detective">
+                                <option value="random">🎲 Casuale</option>
+                                <option value="classic">🎩 Investigatore Classico</option>
+                                <option value="police">👮 Commissario</option>
+                                <option value="journalist">📰 Giornalista</option>
+                                <option value="amateur">🔎 Dilettante Curioso</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label for="era">Epoca</label>
+                            <select id="era">
+                                <option value="random">🎲 Casuale</option>
+                                <option value="victorian">🎭 Fine '800</option>
+                                <option value="noir">🌑 Anni '40</option>
+                                <option value="modern">📱 Contemporaneo</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button id="generate-btn" class="generate-btn">
+                        <span class="btn-icon">🖋️</span>
+                        Genera Racconto
+                    </button>
+                </div>
+
+                <!-- Story Preview -->
+                <div id="story-preview" class="story-preview hidden">
+                    <div class="preview-header">
+                        <h3 id="story-title"></h3>
+                        <div class="preview-actions">
+                            <button id="save-btn" class="action-btn save">
+                                <span>💾</span> Salva
+                            </button>
+                            <button id="read-btn" class="action-btn read">
+                                <span>📖</span> Leggi
+                            </button>
+                            <button id="regenerate-btn" class="action-btn regenerate">
+                                <span>🔄</span> Rigenera
+                            </button>
+                        </div>
+                    </div>
+                    <div id="story-excerpt" class="story-excerpt"></div>
+                </div>
+            </section>
+
+            <!-- Library View -->
+            <section id="library" class="view">
+                <div class="library-header">
+                    <h2>La Tua Libreria</h2>
+                    <p class="subtitle">I tuoi racconti salvati</p>
+                    <div class="library-stats">
+                        <span id="story-count">0</span> racconti
+                    </div>
+                </div>
+                
+                <div id="library-grid" class="library-grid">
+                    <!-- Stories will be inserted here -->
+                </div>
+                
+                <div id="empty-library" class="empty-library">
+                    <span class="empty-icon">📚</span>
+                    <p>La tua libreria è vuota</p>
+                    <p class="empty-hint">Genera e salva il tuo primo racconto!</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Reading Modal -->
+        <div id="reading-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title"></h2>
+                    <button id="close-modal" class="close-btn">&times;</button>
+                </div>
+                <div id="modal-body" class="modal-body">
+                    <div class="book-pages">
+                        <div class="page page-left" id="page-left"></div>
+                        <div class="page page-right" id="page-right"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="print-btn" class="action-btn print">
+                        <span>🖨️</span> Stampa
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
